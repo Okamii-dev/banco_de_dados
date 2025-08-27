@@ -1,0 +1,50 @@
+erDiagram
+    JOGADORES{
+        ID             Numeric PK "Not Null"
+        NOME           Varchar2   "Not Null"
+        DATANASCIMENTO Date       "Not Null"
+        NIVEL          Numeric    "Not Null"
+
+    }
+    MISSOES{
+        ID             Numeric PK "Not Null"
+        NOME           Varchar2   "Not Null"
+        DIFICULDADE    Numeric    "Not Null"
+        RECOMPENSA     Varchar2   "Not Null"
+
+    }
+    PERSONAGENS{
+        ID             Numeric PK "Not Null"
+        NOME           Varchar2   "Not Null"
+        TIPO           Varchar2   "Not Null"
+
+    }
+    ARMAS{
+
+    }
+    INVENTARIOS{
+        ID             Numeric PK "Not Null"
+        ID_JOGADOR     Numeric FK "Not Null"
+        ID_ARMAS       Numeric FK "Not Null"
+
+    }
+    JOGADORES_MISSOES{
+
+    }
+    CONQUISTAS{
+
+    }
+    CONQUISTAS_JOGADORES{
+        ID             Numeric PK "Not Null"
+        NOME           Varchar2   "Not Null"
+        DESCRICAO      Varchar2   "Not Null"
+    }
+    PERSONAGENS_ARMAS{
+        
+    }
+
+    JOGADORES ||--|{ PERSONAGENS: POSSUEM
+    JOGADORES ||--|{ INVENTARIOS: POSSUEM
+    JOGADORES ||--|{ JOGADORES_MISSOES: PARTICIPAM
+    JOGADORES ||--o{ CONQUISTAS_JOGADORES: POSSUEM
+    CONQUISTAS |o--|{ CONQUISTAS_JOGADORES: PREMIAM
